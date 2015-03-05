@@ -22,7 +22,7 @@
 
 Name: coolkey
 Version: 1.1.0
-Release: 27%{?dist}
+Release: 28%{?dist}
 Summary: CoolKey PKCS #11 module
 License: LGPLv2
 URL: http://directory.fedora.redhat.com/wiki/CoolKey
@@ -38,6 +38,7 @@ Patch8: coolkey-pcsc-lite-fix.patch
 Patch9: coolkey-fix-token-removal-failure.patch
 Patch10: coolkey-piv-ecc-el7.patch
 Patch20: coolkey-1.1.0-noapplet.patch
+Patch21: coolkey-1.1.0-fix-spurious-event.patch
 
 Group: System Environment/Libraries
 BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -78,6 +79,7 @@ Linux Driver support to access the CoolKey applet.
 %patch9 -p1 -b .fix-token-removal-failure
 %patch10 -b .piv-ecc
 %patch20 -b .noapplet
+%patch21 -b .fix-spurious
 
 %build
 autoconf
@@ -131,6 +133,10 @@ fi
 
 
 %changelog
+* Fri Sep 26 2014 Robert Relyea <rrelyea@redhat.com> - 1.1.0-28
+- update coolkey to handle the new error ccid/pcsc-lite returns on reader
+  removal.
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.1.0-27
 - Mass rebuild 2013-12-27
 
