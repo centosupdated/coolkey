@@ -22,11 +22,12 @@
 
 Name: coolkey
 Version: 1.1.0
-Release: 28%{?dist}
+Release: 33%{?dist}
 Summary: CoolKey PKCS #11 module
 License: LGPLv2
 URL: http://directory.fedora.redhat.com/wiki/CoolKey
 Source: coolkey-%{version}.tar.gz
+Source1: coolkey.module
 Patch1: coolkey-cache-dir-move.patch
 Patch2: coolkey-gcc43.patch
 Patch3: coolkey-latest.patch
@@ -39,6 +40,8 @@ Patch9: coolkey-fix-token-removal-failure.patch
 Patch10: coolkey-piv-ecc-el7.patch
 Patch20: coolkey-1.1.0-noapplet.patch
 Patch21: coolkey-1.1.0-fix-spurious-event.patch
+Patch22: coolkey-1.1.0-p15.patch
+Patch23: coolkey-1.1.0-p15-coverity.patch
 
 Group: System Environment/Libraries
 BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -61,6 +64,7 @@ Linux Driver support for the CoolKey and CAC products.
 %package devel
 Summary: CoolKey Applet libraries
 Group: System Environment/Libraries
+Requires: coolkey = %{version}-%{release}
 
 %description devel
 Linux Driver support to access the CoolKey applet.
@@ -80,6 +84,8 @@ Linux Driver support to access the CoolKey applet.
 %patch10 -b .piv-ecc
 %patch20 -b .noapplet
 %patch21 -b .fix-spurious
+%patch22 -b .p15
+%patch23 -b .p15-coverity
 
 %build
 autoconf
@@ -91,6 +97,8 @@ rm -rf $RPM_BUILD_ROOT
 make install DESTDIR=$RPM_BUILD_ROOT
 ln -s pkcs11/libcoolkeypk11.so $RPM_BUILD_ROOT/%{_libdir}
 mkdir -p $RPM_BUILD_ROOT/var/cache/coolkey
+mkdir -p $RPM_BUILD_ROOT/%{_datadir}/p11-kit/modules/
+cp %{SOURCE1} $RPM_BUILD_ROOT/%{_datadir}/p11-kit/modules/
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -125,6 +133,7 @@ fi
 %{_libdir}/pkcs11
 %{_libdir}/libckyapplet.so.1
 %{_libdir}/libckyapplet.so.1.0.0
+%{_datadir}/p11-kit/modules/coolkey.module
 
 %files devel
 %{_libdir}/libckyapplet.so
@@ -133,6 +142,21 @@ fi
 
 
 %changelog
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-33
+- fix more coverity issues in p15 patch
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-32
+- fix coverity issues in p15 patch
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-31
+- fix requires as identified in rpmdiff
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-30
+- Add pk11-kit modules file
+
+* Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-29
+- Add partical support for pkcs15 tokens
+
 * Fri Sep 26 2014 Robert Relyea <rrelyea@redhat.com> - 1.1.0-28
 - update coolkey to handle the new error ccid/pcsc-lite returns on reader
   removal.
