@@ -22,7 +22,7 @@
 
 Name: coolkey
 Version: 1.1.0
-Release: 33%{?dist}
+Release: 35%{?dist}
 Summary: CoolKey PKCS #11 module
 License: LGPLv2
 URL: http://directory.fedora.redhat.com/wiki/CoolKey
@@ -42,6 +42,9 @@ Patch20: coolkey-1.1.0-noapplet.patch
 Patch21: coolkey-1.1.0-fix-spurious-event.patch
 Patch22: coolkey-1.1.0-p15.patch
 Patch23: coolkey-1.1.0-p15-coverity.patch
+Patch24: coolkey-1.1.0-more-keys.patch
+Patch25: coolkey-1.1.0-fail-on-bad-mechanisms.patch
+Patch26: coolkey-1.1.0-max-cpu-bug.patch
 
 Group: System Environment/Libraries
 BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -86,6 +89,9 @@ Linux Driver support to access the CoolKey applet.
 %patch21 -b .fix-spurious
 %patch22 -b .p15
 %patch23 -b .p15-coverity
+%patch24 -b .more-keys
+%patch25 -b .fail-on-bad-mechanisms
+%patch26 -b .max-cpu-bug
 
 %build
 autoconf
@@ -134,6 +140,8 @@ fi
 %{_libdir}/libckyapplet.so.1
 %{_libdir}/libckyapplet.so.1.0.0
 %{_datadir}/p11-kit/modules/coolkey.module
+%attr(1777,root,root) /var/cache/coolkey
+
 
 %files devel
 %{_libdir}/libckyapplet.so
@@ -142,6 +150,14 @@ fi
 
 
 %changelog
+* Thu Jun 30 2016 Robert Relyea <rrelyea@redhat.com> - 1.1.0-35
+- include sleep on unknown reader errors.
+
+* Mon Jun 13 2016 Robert Relyea <rrelyea@redhat.com> - 1.1.0-34
+- recognize up to 32 keys and certs in coolkeys. (can go up to 62 with just #define changes)
+- own our cache file.
+- verify we are using the correct mechanisms
+
 * Mon Jul 6 2015 Robert Relyea <rrelyea@redhat.com> - 1.1.0-33
 - fix more coverity issues in p15 patch
 
