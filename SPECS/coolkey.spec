@@ -22,7 +22,7 @@
 
 Name: coolkey
 Version: 1.1.0
-Release: 35%{?dist}
+Release: 36%{?dist}
 Summary: CoolKey PKCS #11 module
 License: LGPLv2
 URL: http://directory.fedora.redhat.com/wiki/CoolKey
@@ -45,6 +45,8 @@ Patch23: coolkey-1.1.0-p15-coverity.patch
 Patch24: coolkey-1.1.0-more-keys.patch
 Patch25: coolkey-1.1.0-fail-on-bad-mechanisms.patch
 Patch26: coolkey-1.1.0-max-cpu-bug.patch
+Patch27: coolkey-1.1.0-rhel7-alt-cac.patch
+
 
 Group: System Environment/Libraries
 BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -92,6 +94,7 @@ Linux Driver support to access the CoolKey applet.
 %patch24 -b .more-keys
 %patch25 -b .fail-on-bad-mechanisms
 %patch26 -b .max-cpu-bug
+%patch27 -b .alt-cac
 
 %build
 autoconf
@@ -150,6 +153,9 @@ fi
 
 
 %changelog
+* Thu Dec 1 2016 Robert Relyea <rrelyea@redhat.com> - 1.1.0-36
+- recognize up to 10 cac and PIV certs rather than 3
+
 * Thu Jun 30 2016 Robert Relyea <rrelyea@redhat.com> - 1.1.0-35
 - include sleep on unknown reader errors.
 
