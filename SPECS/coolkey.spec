@@ -22,10 +22,10 @@
 
 Name: coolkey
 Version: 1.1.0
-Release: 37.51%{?dist}
+Release: 40%{?dist}
 Summary: CoolKey PKCS #11 module
 License: LGPLv2
-URL: http://directory.fedora.redhat.com/wiki/CoolKey
+URL: https://github.com/dogtagpki/coolkey/tree/redhat
 Source: coolkey-%{version}.tar.gz
 Source1: coolkey.module
 Patch1: coolkey-cache-dir-move.patch
@@ -56,6 +56,7 @@ BuildRequires: autoconf
 BuildRequires: pcsc-lite-devel
 BuildRequires: zlib-devel
 BuildRequires: nss-devel
+BuildRequires: gcc-c++
 Requires: nss-tools
 Requires: pcsc-lite 
 Requires: pcsc-lite-libs
@@ -157,11 +158,14 @@ fi
 
 
 %changelog
-* Mon Jun 25 2018 Robert Relyea <rrelyea@redhat.com> - 1.1.0-37.51
-- Fix regression in alt token patch that prevented blank cards from working
-  in ESC.
+* Mon Aug 6 2018 Robert Relyea <rrelyea@redhat.com> - 1.1.0-40
+- fix regression in token removal created by the cac alt tokens patch.
 
-* Mon Apr 23 2018 Robert Relyea <rrelyea@redhat.com> - 1.1.0-37.50
+* Thu Jun 21 2018 Robert Relyea <rrelyea@redhat.com> - 1.1.0-39
+- add c++ compiler to the dependencies.
+- update URL to point to the github for coolkey
+
+* Fri Apr 20 2018 Robert Relyea <rrelyea@redhat.com> - 1.1.0-38
 - support cac alt tokens which don't have a cert is slot 0, don't have
   a CCC, and uses a ACA.
 
